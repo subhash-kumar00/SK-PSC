@@ -1,10 +1,10 @@
 {
-  "id": "/sk-psc/",
+  "id": "/SK-PSC/",
   "name": "SK PSC മോഡൽ എക്സാം പോർട്ടൽ",
   "short_name": "SK PSC",
   "description": "Kerala PSC Online Model Exam Portal & Guidance by Subhash Kumar",
-  "start_url": "/sk-psc/index.html",
-  "scope": "/sk-psc/",
+  "start_url": "/SK-PSC/index.html",
+  "scope": "/SK-PSC/",
   "display": "standalone",
   "background_color": "#020617",
   "theme_color": "#020617",

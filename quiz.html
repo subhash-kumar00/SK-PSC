@@ -311,7 +311,7 @@
 
   <script>
     const FIREBASE_DB_URL = "https://sk-psc-portal-default-rtdb.asia-southeast1.firebasedatabase.app";
-    const GITHUB_LOGO_URL = "https://raw.githubusercontent.com/subhash-kumar00/PSC-EXAMS/main/logo.png";
+    const GITHUB_LOGO_URL = "https://raw.githubusercontent.com/subhash-kumar00/sk-psc/main/logo.png";
     let questionsData = [];
     let examTitle = "മോഡൽ എക്സാം";
     let quizKey = "plus_one_geo_1";
@@ -1039,7 +1039,7 @@
 
       html2pdf().set(opt).from(container).toPdf().get('pdf').then(function(pdf) {
         const totalPages = pdf.internal.getNumberOfPages();
-        const portalUrl = "https://subhash-kumar00.github.io/PSC-EXAMS/";
+        const portalUrl = "https://subhash-kumar00.github.io/sk-psc/";
 
         for (let i = 1; i <= totalPages; i++) {
           pdf.setPage(i);
@@ -1247,7 +1247,7 @@
       const correct = document.getElementById('correctCount').innerText;
       const wrong = document.getElementById('wrongCount').innerText;
       const skipped = document.getElementById('skipCount').innerText;
-      window.location.href = `https://subhash-kumar00.github.io/PSC-EXAMS/?completed=true&key=${encodeURIComponent(quizKey)}&title=${encodeURIComponent(examTitle)}&score=${score}&correct=${correct}&wrong=${wrong}&skipped=${skipped}`;
+      window.location.href = `https://subhash-kumar00.github.io/sk-psc/?completed=true&key=${encodeURIComponent(quizKey)}&title=${encodeURIComponent(examTitle)}&score=${score}&correct=${correct}&wrong=${wrong}&skipped=${skipped}`;
     }
   </script>
 </body>

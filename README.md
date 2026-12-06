@@ -1,1 +1,1 @@
-# PSC-EXAMS
+# SK-PSC

@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PSC മോഡൽ എക്സാം</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Noto+Sans+Malayalam:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <style>
+    body { font-family: 'Noto Sans Malayalam', 'Manrope', sans-serif; }
+    .custom-scroll::-webkit-scrollbar { width: 6px; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: #475569; border-radius: 4px; }
+    @keyframes popZoom {
+      0% { transform: scale(0.8); opacity: 0; }
+      50% { transform: scale(1.08); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop { animation: popZoom 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+
+    /* 🌟 ഔദ്യോഗിക സ്റ്റഡി നോട്ട്സ് PDF പ്രിന്റ് ഫോർമാറ്റ് */
+    .official-pdf-box {
+      background: #ffffff !important;
+      color: #0f172a !important;
+      font-family: 'Noto Sans Malayalam', sans-serif !important;
+      width: 680px !important;
+      padding: 10px 14px 25px 14px !important;
+      box-sizing: border-box !important;
+    }
+    .pdf-header-block {
+      page-break-inside: avoid !important;
+      break-inside: avoid !important;
+      border-bottom: 2px solid #059669;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+    /* പേജ് ബ്രേക്കിൽ അക്ഷരങ്ങൾ മുറിഞ്ഞുപോകാതിരിക്കാൻ ക്ലീൻ ബോർഡറും ഐസൊലേഷനും */
+    .pdf-q-block {
+      page-break-inside: avoid !important;
+      break-inside: avoid !important;
+      page-break-after: auto !important;
+      break-after: auto !important;
+      display: block !important;
+      margin-bottom: 14px !important;
+      padding: 10px 12px !important;
+      border: 1px solid #e2e8f0 !important;
+      border-radius: 8px !important;
+      background: #ffffff !important;
+      box-sizing: border-box !important;
+    }
+  </style>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col justify-between select-none">
+
+  <!-- Header -->
+  <header class="bg-slate-800/95 backdrop-blur border-b border-slate-700 px-4 sm:px-6 py-3 flex items-center justify-between sticky top-0 z-50">
+    <div class="flex items-center space-x-3">
+      <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-cyan-500 to-blue-600 flex items-center justify-center font-black text-lg shadow-lg text-slate-950">
+        PSC
+      </div>
+      <div>
+        <h1 class="font-bold text-sm sm:text-base text-cyan-400 leading-tight" id="headerExamTitle">മോഡൽ എക്സാം</h1>
+        <p class="text-[11px] text-slate-400" id="headerSubInfo">തയ്യാറാക്കുന്നു...</p>
+      </div>
+    </div>
+    <div class="flex items-center space-x-3">
+      <button id="fullscreenToggleBtn" class="px-3 py-1.5 bg-slate-700 hover:bg-slate-600 text-slate-200 text-xs font-semibold rounded-lg border border-slate-600 transition flex items-center space-x-1 cursor-pointer">
+        <span>⛶ Fullscreen</span>
+      </button>
+      <div class="text-right">
+        <span id="displayUser" class="text-xs sm:text-sm font-semibold text-cyan-300">പഠിതാവ്</span>
+        <p class="text-[10px] text-emerald-400 font-mono">+1.00 / -0.33 Mark</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 flex flex-col items-center justify-center p-3 sm:p-6 w-full max-w-4xl mx-auto">
+    
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="text-center py-20 space-y-3">
+      <div class="w-12 h-12 border-4 border-cyan-500 border-t-transparent rounded-full animate-spin mx-auto"></div>
+      <p class="text-cyan-400 font-bold animate-pulse text-sm">ഫയർബേസിൽ നിന്ന് ചോദ്യങ്ങൾ ലഭ്യമാക്കുന്നു...</p>
+    </div>
+
+    <!-- Step 1: Motivation & Start Screen -->
+    <div id="motivationScreen" class="w-full max-w-lg bg-slate-800 border-2 border-cyan-500/60 rounded-3xl p-8 sm:p-10 shadow-2xl text-center space-y-6 animate-pop hidden">
+      <div class="w-20 h-20 bg-gradient-to-tr from-cyan-500 to-blue-600 rounded-full flex items-center justify-center mx-auto text-4xl shadow-xl animate-bounce">
+        🎯
+      </div>
+      <div>
+        <h2 id="motivateName" class="text-2xl sm:text-3xl font-black text-white">ഹലോ! ✨</h2>
+        <p class="text-cyan-400 font-extrabold text-xs sm:text-sm mt-1 uppercase tracking-widest" id="motivateSubTitle">പരീക്ഷയിലേക്ക് സ്വാഗതം!</p>
+      </div>
+
+      <div class="bg-slate-900/90 p-5 rounded-2xl border border-slate-700 text-slate-200 text-xs sm:text-sm leading-relaxed space-y-2 shadow-inner">
+        <p class="font-bold text-cyan-400 text-sm" id="motivateNotice">"ചോദ്യങ്ങൾ കൃത്യതയോടെയും ശ്രദ്ധയോടെയും വിശകലനം ചെയ്ത് ഉത്തരം രേഖപ്പെടുത്തുക."</p>
+        <p class="text-slate-300">കുറഞ്ഞത് <strong class="text-emerald-400">8 മാർക്ക്</strong> നേടിയാൽ മാത്രമേ ഔദ്യോഗിക നോട്ട്സ് PDF ഡൗൺലോഡ് ചെയ്യാൻ സാധിക്കൂ! ആത്മവിശ്വാസത്തോടെ പരീക്ഷ ആരംഭിക്കുക.</p>
+      </div>
+
+      <div class="pt-2 space-y-3">
+        <button type="button" onclick="startExamDirectly()" class="w-full py-4 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 text-slate-950 font-black rounded-2xl transition transform active:scale-95 shadow-xl text-base flex items-center justify-center space-x-2 cursor-pointer">
+          <span>പരീക്ഷ ആരംഭിക്കുക</span>
+          <span>🚀</span>
+        </button>
+        <button type="button" onclick="fetchLiveLeaderboard()" class="w-full py-2.5 bg-slate-700 hover:bg-slate-600 text-cyan-300 font-bold rounded-xl text-xs transition cursor-pointer">
+          📊 ലൈവ് റാങ്ക് ലിസ്റ്റ് കാണുക
+        </button>
+      </div>
+    </div>
+
+    <!-- Step 2: Quiz Question Screen -->
+    <div id="quizScreen" class="w-full hidden flex-col space-y-4">
+      <div class="bg-slate-800 border border-slate-700 rounded-xl p-3 sm:p-4 flex flex-wrap items-center justify-between gap-3 shadow-md">
+        <div class="flex items-center space-x-2">
+          <span class="px-3 py-1 bg-cyan-500/20 text-cyan-300 font-bold rounded-lg text-xs sm:text-sm" id="questionBadge">ചോദ്യം 1</span>
+          <span class="text-[11px] text-slate-400" id="answeredCountTxt">പൂർത്തിയാക്കിയത്: 0</span>
+        </div>
+
+        <div class="flex items-center space-x-1 bg-slate-900 px-2 py-1 rounded-xl border border-slate-700 text-xs">
+          <span class="text-slate-400 text-[10px] mr-1">Font:</span>
+          <button id="fontDecrease" class="px-2 py-0.5 bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold rounded text-xs cursor-pointer">A-</button>
+          <button id="fontReset" class="px-2 py-0.5 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded text-xs cursor-pointer">Norm</button>
+          <button id="fontIncrease" class="px-2 py-0.5 bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold rounded text-xs cursor-pointer">A+</button>
+        </div>
+
+        <div class="flex items-center space-x-2 bg-slate-900/90 border border-slate-700 px-3.5 py-1 rounded-xl shadow-inner">
+          <svg class="w-4 h-4 text-cyan-400 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+          <span class="text-xs font-semibold text-slate-400">സമയം:</span>
+          <span id="examTimer" class="font-mono text-sm font-black text-cyan-400">30:00</span>
+        </div>
+
+        <button id="finishMidBtn" class="px-3 py-1 bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/30 text-xs font-semibold rounded-lg transition cursor-pointer">
+          ഫിനിഷ് ചെയ്യുക
+        </button>
+      </div>
+
+      <div class="bg-slate-800 border border-slate-700 rounded-2xl p-5 sm:p-8 shadow-2xl relative">
+        <div class="flex justify-end mb-2">
+          <button id="reportQuestionBtn" class="px-2.5 py-1 bg-rose-950/70 hover:bg-rose-900 border border-rose-600/60 rounded-lg text-[11px] font-bold text-rose-300 flex items-center space-x-1 transition shadow-sm cursor-pointer">
+            <svg class="w-3.5 h-3.5 text-rose-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+            <span>Report Question</span>
+          </button>
+        </div>
+
+        <div class="mb-5">
+          <h2 id="qText" class="font-semibold leading-relaxed text-slate-100 whitespace-pre-line transition-all duration-200"></h2>
+        </div>
+
+        <div id="optionsContainer" class="space-y-2.5 mb-6"></div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-700">
+          <button id="prevBtn" class="px-4 py-2 bg-slate-700 hover:bg-slate-600 text-slate-200 text-xs sm:text-sm font-semibold rounded-xl transition disabled:opacity-40 cursor-pointer">‹ Previous</button>
+          <div class="flex items-center space-x-2">
+            <button id="skipBtn" class="px-3.5 py-2 bg-slate-700/50 hover:bg-slate-700 text-slate-300 text-xs sm:text-sm rounded-xl border border-slate-600 transition cursor-pointer">Skip</button>
+            <button id="nextBtn" class="px-5 py-2 bg-cyan-500 hover:bg-cyan-600 text-slate-950 font-bold text-xs sm:text-sm rounded-xl transition transform active:scale-95 shadow-md cursor-pointer">Next ›</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-3">
+        <p class="text-[11px] font-semibold text-slate-400 mb-2">ചോദ്യങ്ങളിലേക്ക് നേരിട്ട് പോകാൻ ക്ലിക്ക് ചെയ്യുക:</p>
+        <div id="paletteContainer" class="flex flex-wrap gap-1.5 max-h-20 overflow-y-auto custom-scroll pr-1"></div>
+      </div>
+    </div>
+
+    <!-- Step 3: Result Screen & Interactive Reviews -->
+    <div id="resultScreen" class="w-full hidden space-y-6">
+      <div class="bg-slate-800 border border-slate-700 rounded-2xl p-6 sm:p-8 shadow-2xl text-center space-y-5">
+        
+        <div class="flex justify-end">
+          <button type="button" onclick="returnToHomeWithData()" class="px-4 py-2 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black rounded-xl text-xs transition shadow flex items-center space-x-1.5 cursor-pointer">
+            <span>🏠</span>
+            <span>ഹോം പേജിലേക്ക് മടങ്ങുക</span>
+          </button>
+        </div>
+
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-black text-cyan-400 mb-1" id="resultHeaderTitle">പരീക്ഷാ ഫലം (Exam Result)</h2>
+          <p class="text-sm text-slate-400 mb-1" id="resultCandidateInfo"></p>
+          <span id="resultSubBadge" class="inline-block text-[11px] text-cyan-400 bg-cyan-950/60 px-3 py-1 rounded-full border border-cyan-800">
+            ✓ ഫലം പ്രൊഫൈൽ ഹിസ്റ്ററിയിൽ രേഖപ്പെടുത്തിയിട്ടുണ്ട്
+          </span>
+        </div>
+
+        <div id="scoreMotivationBadge" class="max-w-xl mx-auto p-4 rounded-2xl border text-sm leading-relaxed transition shadow-inner"></div>
+
+        <div id="scoreCardsContainer" class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-2xl mx-auto">
+          <div class="bg-slate-900/80 p-3.5 rounded-xl border border-slate-700">
+            <span class="text-[11px] text-slate-400 block font-semibold uppercase">നെറ്റ് സ്കോർ</span>
+            <span id="finalScore" class="text-2xl sm:text-3xl font-black text-cyan-400 font-mono">0.00</span>
+            <span class="text-[10px] text-slate-500 block" id="totalMarksLabel">ആകെ മാർക്കിൽ</span>
+          </div>
+
+          <div id="filterCorrectCard" class="bg-slate-900/80 p-3.5 rounded-xl border border-emerald-800/80 hover:bg-emerald-950/40 cursor-pointer transition shadow hover:border-emerald-500 group" title="ശരിയായ ചോദ്യങ്ങൾ കാണാൻ ക്ലിക്ക് ചെയ്യുക">
+            <span class="text-[11px] text-emerald-400 block font-semibold uppercase group-hover:underline">ശരി (+1) 👆</span>
+            <span id="correctCount" class="text-xl sm:text-2xl font-bold text-emerald-400 font-mono">0</span>
+            <span class="text-[10px] text-emerald-400/60 block">കാണാൻ ക്ലിക്ക് ചെയ്യുക</span>
+          </div>
+
+          <div id="filterWrongCard" class="bg-slate-900/80 p-3.5 rounded-xl border border-rose-800/80 hover:bg-rose-950/40 cursor-pointer transition shadow hover:border-rose-500 group" title="തെറ്റിയ ചോദ്യങ്ങൾ കാണാൻ ക്ലിക്ക് ചെയ്യുക">
+            <span class="text-[11px] text-rose-400 block font-semibold uppercase group-hover:underline">തെറ്റ് (-0.33) 👆</span>
+            <span id="wrongCount" class="text-xl sm:text-2xl font-bold text-rose-400 font-mono">0</span>
+            <span class="text-[10px] text-rose-400/60 block">കാണാൻ ക്ലിക്ക് ചെയ്യുക</span>
+          </div>
+
+          <div id="filterSkippedCard" class="bg-slate-900/80 p-3.5 rounded-xl border border-slate-600/80 hover:bg-slate-700/40 cursor-pointer transition shadow hover:border-slate-400 group" title="സ്കിപ്പ് ചെയ്ത ചോദ്യങ്ങൾ കാണാൻ ക്ലിക്ക് ചെയ്യുക">
+            <span class="text-[11px] text-slate-300 block font-semibold uppercase group-hover:underline">Skip ചെയ്തവ 👆</span>
+            <span id="skipCount" class="text-xl sm:text-2xl font-bold text-slate-300 font-mono">0</span>
+            <span class="text-[10px] text-slate-400 block">കാണാൻ ക്ലിക്ക് ചെയ്യുക</span>
+          </div>
+        </div>
+
+        <div id="sheetStatus" class="text-xs text-cyan-400 font-medium"></div>
+
+        <div id="pdfLockNotice" class="hidden max-w-md mx-auto p-3.5 bg-rose-950/40 border border-rose-800/80 rounded-xl text-xs text-rose-300">
+          ⚠️ <strong>ശ്രദ്ധിക്കുക:</strong> ഔദ്യോഗിക നോട്ടുകൾ PDF ഡൗൺലോഡ് ചെയ്യാൻ കുറഞ്ഞത് <strong>8 മാർക്ക്</strong> നേടിയിരിക്കണം. നിങ്ങളുടെ നിലവിലെ സ്കോർ 8-ൽ താഴെയാണ്.
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <button type="button" id="downloadOriginalNoteBtn" onclick="openFeedbackModal()" class="hidden px-5 py-2.5 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 text-slate-950 font-black rounded-xl text-sm transition shadow-lg flex items-center space-x-2 cursor-pointer">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M9 19l3 3m0 0l3-3m-3 3V10"></path></svg>
+            <span id="downloadOriginalNoteBtnText">ഔദ്യോഗിക നോട്ടുകൾ PDF ഡൗൺലോഡ് ചെയ്യുക 📥</span>
+          </button>
+
+          <button type="button" id="downloadPdfBtn" class="px-5 py-2.5 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-xl text-sm transition shadow-lg flex items-center space-x-2 cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+            <span>സ്കോർകാർഡ് PDF</span>
+          </button>
+
+          <button type="button" onclick="fetchLiveLeaderboard()" class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl text-sm transition shadow-lg cursor-pointer">
+            📊 ലൈവ് റാങ്ക് ലിസ്റ്റ് കാണുക
+          </button>
+
+          <button type="button" onclick="returnToHomeWithData()" class="px-5 py-2.5 bg-slate-700 hover:bg-slate-600 text-white font-bold rounded-xl text-sm transition flex items-center space-x-1.5 cursor-pointer">
+            <span>🏠</span>
+            <span>ഹോം പോർട്ടൽ</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="filterReviewArea" class="hidden bg-slate-800 border-2 border-cyan-500/50 rounded-2xl p-6 sm:p-8 shadow-2xl space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-700 pb-3">
+          <h3 id="filterReviewTitle" class="text-lg font-bold text-white"></h3>
+          <button type="button" id="closeFilterReviewBtn" class="text-xs bg-slate-700 hover:bg-slate-600 px-3 py-1.5 rounded-lg text-white font-semibold cursor-pointer">ക്ലോസ് ചെയ്യുക ✕</button>
+        </div>
+        <div id="filterReviewList" class="space-y-4 max-h-[60vh] overflow-y-auto custom-scroll pr-1"></div>
+      </div>
+
+      <div id="pdfExportWrapper" class="bg-slate-800 border border-slate-700 rounded-2xl p-6 sm:p-8 shadow-2xl">
+        <div class="border-b border-slate-700 pb-4 mb-6">
+          <h3 class="text-xl font-bold text-cyan-400" id="pdfExportExamTitle">ഉത്തര സൂചിക & വിശദീകരണങ്ങൾ</h3>
+          <p class="text-xs text-slate-400 mt-1" id="pdfReportCandidateSubheader">വിദ്യാർത്ഥി വിവരങ്ങൾ</p>
+        </div>
+        <div id="solutionsContainer" class="space-y-6"></div>
+      </div>
+    </div>
+
+    <!-- Leaderboard Modal -->
+    <div id="leaderboardModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+      <div class="bg-slate-800 border border-slate-700 rounded-2xl max-w-xl w-full p-6 shadow-2xl flex flex-col max-h-[85vh]">
+        <div class="flex items-center justify-between border-b border-slate-700 pb-4 mb-4">
+          <div>
+            <h3 class="text-xl font-bold text-cyan-400">ലൈവ് റാങ്ക് ലിസ്റ്റ്</h3>
+            <p class="text-xs text-slate-400">ആദ്യ ശ്രമത്തിലെ സ്കോർ അടിസ്ഥാനമാക്കി ക്രമീകരിച്ചത്</p>
+          </div>
+          <button type="button" onclick="closeLeaderboard()" class="text-slate-400 hover:text-white text-2xl font-bold cursor-pointer">&times;</button>
+        </div>
+        <div id="leaderboardLoading" class="py-10 text-center text-sm text-slate-400">റാങ്ക് ലിസ്റ്റ് ശേഖരിക്കുന്നു...</div>
+        <div class="flex-1 overflow-y-auto custom-scroll pr-1 hidden" id="leaderboardTableWrapper">
+          <table class="w-full text-left text-sm">
+            <thead class="text-xs uppercase bg-slate-900/80 text-slate-400 sticky top-0">
+              <tr>
+                <th class="py-2.5 px-3">റാങ്ക്</th>
+                <th class="py-2.5 px-3">പേര്</th>
+                <th class="py-2.5 px-3">മൊബൈൽ</th>
+                <th class="py-2.5 px-3 text-right">മാർക്ക്</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboardBody" class="divide-y divide-slate-700"></tbody>
+          </table>
+        </div>
+        <div class="pt-4 border-t border-slate-700 mt-4 text-center">
+          <button type="button" onclick="closeLeaderboard()" class="px-4 py-2 bg-slate-700 hover:bg-slate-600 rounded-lg text-xs font-semibold text-white cursor-pointer">ക്ലോസ് ചെയ്യുക</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Feedback Modal -->
+    <div id="feedbackModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+      <div class="bg-slate-800 border border-slate-700 rounded-2xl max-w-sm w-full p-6 shadow-2xl text-center space-y-4">
+        <div class="w-12 h-12 rounded-full bg-cyan-500/20 text-cyan-400 flex items-center justify-center mx-auto text-2xl">🌟</div>
+        <h3 class="text-lg font-bold text-white">നിങ്ങൾക്ക് ഈ ക്വിസ് ഇഷ്ടമായോ?</h3>
+        <p class="text-xs text-slate-400">പ്രതികരണം നൽകിയ ശേഷം ഔദ്യോഗിക നോട്ട്സ് PDF ഡൗൺലോഡ് ചെയ്യാം.</p>
+        <div class="flex items-center justify-center space-x-4 pt-2">
+          <button type="button" onclick="recordFeedbackAndOpenDownload('Like')" class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl text-sm transition cursor-pointer">👍 Like</button>
+          <button type="button" onclick="recordFeedbackAndOpenDownload('Dislike')" class="px-5 py-2.5 bg-rose-600 hover:bg-rose-500 text-white font-bold rounded-xl text-sm transition cursor-pointer">👎 Dislike</button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- 🌟 ഒഫീഷ്യൽ സ്റ്റഡി നോട്ട്സ് PDF കൃത്യമായ വീതിയിൽ തനിയെ ഉണ്ടാക്കുന്ന ഏരിയ -->
+  <div id="autoOfficialPdfArea" style="position: absolute; left: -9999px; top: 0; width: 680px;">
+    <div id="officialPdfContent" class="official-pdf-box"></div>
+  </div>
+
+  <footer class="text-center py-3 text-[11px] text-slate-500 border-t border-slate-800">
+    <span id="footerExamTitle">SK PSC Model Exam Portal</span>
+  </footer>
+
+  <script>
+    const FIREBASE_DB_URL = "https://sk-psc-portal-default-rtdb.asia-southeast1.firebasedatabase.app";
+    const GITHUB_LOGO_URL = "https://raw.githubusercontent.com/subhash-kumar00/PSC-EXAMS/main/logo.png";
+    let questionsData = [];
+    let examTitle = "മോഡൽ എക്സാം";
+    let quizKey = "plus_one_geo_1";
+    let ORIGINAL_PDF_URL = "";
+    let currentUser = { name: "പഠിതാവ്", phone: "0000000000" };
+    let currentIndex = 0;
+    let userAnswers = [];
+    let wrongQuestionsList = [];
+    let currentFontSizeLevel = 1;
+    let timeLeft = 30 * 60;
+    let timerInterval = null;
+
+    const fontSizes = [
+      { q: "text-sm sm:text-base" },
+      { q: "text-base sm:text-lg" },
+      { q: "text-lg sm:text-xl" },
+      { q: "text-xl sm:text-2xl" }
+    ];
+
+    function cleanTitleForMatch(str) {
+      if (!str) return "";
+      return String(str).replace(/[\s\-_,.:;()\/\\|\[\]+&]+/g, '').toLowerCase();
+    }
+
+    function sanitizePhone(rawPhone) {
+      if (!rawPhone) return "";
+      let clean = String(rawPhone).replace(/\D/g, '');
+      return clean.length >= 10 ? clean.slice(-10) : clean;
+    }
+
+    // ✅ ഒറ്റ DOMContentLoaded ഇവന്റ്
+    window.addEventListener('DOMContentLoaded', async () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const passedName = urlParams.get('name');
+      const passedPhone = urlParams.get('phone');
+      const passedTitle = urlParams.get('title');
+      const passedKey = urlParams.get('key');
+      const passedPdf = urlParams.get('pdfUrl');
+
+      if (passedName) currentUser.name = decodeURIComponent(passedName).trim();
+      if (passedPhone) currentUser.phone = sanitizePhone(decodeURIComponent(passedPhone));
+      if (passedTitle) examTitle = decodeURIComponent(passedTitle).trim();
+      
+      if (passedKey) {
+        try {
+          quizKey = decodeURIComponent(passedKey).trim();
+        } catch(e) {
+          quizKey = passedKey.trim();
+        }
+      }
+      if (passedPdf) ORIGINAL_PDF_URL = decodeURIComponent(passedPdf).trim();
+
+      if (!currentUser.phone || currentUser.phone.length < 10) {
+        try {
+          const stored = localStorage.getItem('sk_candidate_user');
+          if (stored) {
+            const u = JSON.parse(stored);
+            if (u.phone) currentUser.phone = sanitizePhone(u.phone);
+            if (u.name && currentUser.name === "പഠിതാവ്") currentUser.name = u.name;
+          }
+        } catch (e) {}
+      }
+
+      document.getElementById('headerExamTitle').innerText = examTitle;
+      document.getElementById('displayUser').innerText = (currentUser.phone && currentUser.phone.length === 10)
+        ? `${currentUser.name} (+91 ${currentUser.phone})`
+        : currentUser.name;
+      document.getElementById('motivateName').innerText = `ഹലോ, ${currentUser.name}! ✨`;
+      document.getElementById('motivateSubTitle').innerText = `${examTitle} പരീക്ഷയിലേക്ക് സ്വാഗതം!`;
+
+      try {
+        let fetchUrl = `${FIREBASE_DB_URL}/quiz_contents/${encodeURIComponent(quizKey)}.json`;
+        let res = await fetch(fetchUrl);
+        let data = await res.json();
+
+        if (!data) {
+          let fallbackRes = await fetch(`${FIREBASE_DB_URL}/quiz_contents/${quizKey}.json`);
+          data = await fallbackRes.json();
+        }
+
+        let extractedQuestions = null;
+        if (Array.isArray(data)) {
+          extractedQuestions = data;
+        } else if (data && data.questions) {
+          extractedQuestions = Array.isArray(data.questions) ? data.questions : Object.values(data.questions);
+        } else if (data && typeof data === 'object') {
+          extractedQuestions = Object.values(data);
+        }
+
+        if (extractedQuestions) {
+          extractedQuestions = extractedQuestions.filter(item => item !== null && typeof item === 'object');
+        }
+
+        if (extractedQuestions && extractedQuestions.length > 0) {
+          questionsData = extractedQuestions.map(item => ({
+            q: item.q || item.question || item.title || '',
+            options: item.options || item.choices || [],
+            ans: item.ans !== undefined ? Number(item.ans) : (item.answer !== undefined ? Number(item.answer) : 0),
+            exp: item.exp || item.explanation || item.note || 'വിശദീകരണം ലഭ്യമല്ല.'
+          }));
+
+          if (data && data.examTitle && !passedTitle) examTitle = data.examTitle;
+          document.getElementById('headerExamTitle').innerText = examTitle;
+          document.getElementById('headerSubInfo').innerText = `${questionsData.length} ചോദ്യങ്ങൾ (${Math.round(questionsData.length)} മിനിറ്റ്)`;
+          document.getElementById('footerExamTitle').innerText = `${examTitle} | PSC Model Exam`;
+          document.getElementById('totalMarksLabel').innerText = `${questionsData.length} ൽ`;
+          timeLeft = questionsData.length * 60;
+
+          userAnswers = new Array(questionsData.length).fill(null);
+          document.getElementById('loadingScreen').classList.add('hidden');
+
+          const currentFullUrl = window.location.href.toLowerCase();
+          const isReviewMode = currentFullUrl.includes("review=true") || 
+                               currentFullUrl.includes("viewresult=true") || 
+                               currentFullUrl.includes("view=solution") ||
+                               urlParams.get('review') === 'true';
+
+          if (isReviewMode) {
+            document.getElementById('motivationScreen').style.setProperty('display', 'none', 'important');
+            document.getElementById('quizScreen').style.setProperty('display', 'none', 'important');
+            document.getElementById('resultScreen').classList.remove('hidden');
+            document.getElementById('resultScreen').style.setProperty('display', 'block', 'important');
+            loadPreviousAttemptFromFirebase();
+          } else if (urlParams.get('key') === 'daily_quiz' || urlParams.get('autostart') === 'true') {
+            startExamDirectly();
+          } else {
+            document.getElementById('motivationScreen').classList.remove('hidden');
+          }
+        } else {
+          document.getElementById('loadingScreen').innerHTML = `<p class="text-rose-400 font-bold">ഈ പരീക്ഷയുടെ ചോദ്യങ്ങൾ ഫയർബേസിൽ ലഭ്യമായിട്ടില്ല.</p>`;
+        }
+      } catch (err) {
+        console.error("Firebase fetch error:", err);
+        document.getElementById('loadingScreen').innerHTML = `<p class="text-rose-400 font-bold">ഡാറ്റ ലോഡ് ചെയ്യുന്നതിൽ തടസ്സം നേരിട്ടു.</p>`;
+      }
+    });
+
+    async function loadPreviousAttemptFromFirebase() {
+      let prevScore = 0, prevCorrect = 0, prevWrong = 0, prevSkipped = 0;
+      let studentPhone = sanitizePhone(currentUser.phone);
+
+      if (studentPhone && studentPhone.length === 10) {
+        try {
+          const res = await fetch(`${FIREBASE_DB_URL}/users_history/${studentPhone}.json?_t=${Date.now()}`);
+          const data = await res.json();
+          if (data) {
+            let matched = null;
+            const cleanT = cleanTitleForMatch(examTitle);
+
+            if (data[cleanT]) {
+              matched = data[cleanT];
+            } else if (data[quizKey]) {
+              matched = data[quizKey];
+            } else {
+              const hList = Object.values(data);
+              matched = hList.slice().reverse().find(h => cleanTitleForMatch(h.title) === cleanT || cleanT.includes(cleanTitleForMatch(h.title)));
+            }
+
+            if (matched) {
+              prevScore = Number(matched.score !== undefined ? matched.score : (matched.MARK || 0));
+              prevCorrect = matched.correct || 0;
+              prevWrong = matched.wrong || 0;
+              prevSkipped = matched.skipped || 0;
+            }
+          }
+        } catch(e) {}
+      }
+
+      document.getElementById('resultHeaderTitle').innerText = "കഴിഞ്ഞ പരീക്ഷാ ഫലം & ഉത്തര സൂചിക";
+      document.getElementById('finalScore').innerText = prevScore.toFixed(2);
+      document.getElementById('correctCount').innerText = prevCorrect;
+      document.getElementById('wrongCount').innerText = prevWrong;
+      document.getElementById('skipCount').innerText = prevSkipped;
+
+      const statusElem = document.getElementById('sheetStatus');
+      if (statusElem) statusElem.style.display = 'none';
+
+      const subBadge = document.getElementById('resultSubBadge');
+      if (subBadge) subBadge.innerText = "✓ നിങ്ങൾ മുമ്പ് പൂർത്തിയാക്കിയ പരീക്ഷയുടെ ഉത്തരസൂചിക താഴെ നൽകിയിരിക്കുന്നു";
+
+      const badge = document.getElementById('scoreMotivationBadge');
+      if (badge) {
+        badge.className = "max-w-xl mx-auto p-4 rounded-2xl border border-cyan-500/60 bg-cyan-950/40 text-cyan-300";
+        badge.innerHTML = `📖 <strong>മുൻപത്തെ സ്കോർ അവലോകനം</strong> (Previous Attempt Review Mode)`;
+      }
+
+      const downloadBtn = document.getElementById('downloadOriginalNoteBtn');
+      const lockNotice = document.getElementById('pdfLockNotice');
+      if (prevScore >= 8.0) {
+        if (downloadBtn) downloadBtn.classList.remove('hidden');
+        if (lockNotice) lockNotice.classList.add('hidden');
+      } else {
+        if (downloadBtn) downloadBtn.classList.add('hidden');
+        if (lockNotice) lockNotice.classList.remove('hidden');
+      }
+
+      renderReviewOnlySolutions();
+      setTimeout(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); }, 100);
+    }
+
+    document.getElementById('fullscreenToggleBtn').onclick = () => {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        if (document.exitFullscreen) document.exitFullscreen();
+      }
+    };
+
+    document.getElementById('fontDecrease').onclick = () => { if (currentFontSizeLevel > 0) { currentFontSizeLevel--; updateFontSize(); } };
+    document.getElementById('fontReset').onclick = () => { currentFontSizeLevel = 1; updateFontSize(); };
+    document.getElementById('fontIncrease').onclick = () => { if (currentFontSizeLevel < fontSizes.length - 1) { currentFontSizeLevel++; updateFontSize(); } };
+
+    function updateFontSize() {
+      document.getElementById('qText').className = `${fontSizes[currentFontSizeLevel].q} font-semibold leading-relaxed text-slate-100 whitespace-pre-line transition-all duration-200`;
+    }
+
+    function startExamDirectly() {
+      document.getElementById('motivationScreen').style.setProperty('display', 'none', 'important');
+      document.getElementById('quizScreen').classList.remove('hidden');
+      document.getElementById('quizScreen').classList.add('flex');
+      buildPalette();
+      renderQuestion(0);
+      startTimer();
+    }
+
+    function startTimer() {
+      const timerDisplay = document.getElementById('examTimer');
+      timerInterval = setInterval(() => {
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          alert('അനുവദിച്ച സമയം പൂർത്തിയായിരിക്കുന്നു! പരീക്ഷ തനിയെ സബ്മിറ്റ് ചെയ്യുന്നു.');
+          finishExam();
+          return;
+        }
+        timeLeft--;
+        const m = Math.floor(timeLeft / 60);
+        const s = timeLeft % 60;
+        timerDisplay.innerText = `${m < 10 ? '0' + m : m}:${s < 10 ? '0' + s : s}`;
+
+        if (timeLeft <= 180) {
+          timerDisplay.classList.remove('text-cyan-400');
+          timerDisplay.classList.add('text-rose-500', 'animate-pulse');
+        }
+      }, 1000);
+    }
+
+    function renderQuestion(index) {
+      const q = questionsData[index];
+      currentIndex = index;
+      document.getElementById('questionBadge').innerText = `ചോദ്യം ${index + 1} / ${questionsData.length}`;
+      document.getElementById('qText').innerText = `${index + 1}. ${q.q}`;
+
+      const optionsDiv = document.getElementById('optionsContainer');
+      optionsDiv.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+
+      q.options.forEach((opt, idx) => {
+        const isSelected = userAnswers[index] === idx;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `w-full text-left p-3.5 rounded-xl border transition flex items-start space-x-3 ${
+          isSelected 
+            ? 'bg-cyan-500/20 border-cyan-500 text-cyan-200 ring-1 ring-cyan-500' 
+            : 'bg-slate-900/60 border-slate-700 hover:bg-slate-700/50 text-slate-200'
+        }`;
+        btn.innerHTML = `
+          <span class="w-6 h-6 rounded-lg flex items-center justify-center text-xs font-bold ${
+            isSelected ? 'bg-cyan-500 text-slate-950 font-black' : 'bg-slate-800 text-slate-400'
+          }">${letters[idx]}</span>
+          <span class="text-xs sm:text-sm leading-relaxed mt-0.5">${opt}</span>
+        `;
+        btn.onclick = () => { userAnswers[index] = idx; renderQuestion(index); };
+        optionsDiv.appendChild(btn);
+      });
+
+      document.getElementById('prevBtn').disabled = (index === 0);
+      document.getElementById('nextBtn').innerText = (index === questionsData.length - 1) ? "സബ്മിറ്റ് ചെയ്യുക ✓" : "Next ›";
+      const answered = userAnswers.filter(a => a !== null).length;
+      document.getElementById('answeredCountTxt').innerText = `പൂർത്തിയാക്കിയത്: ${answered}/${questionsData.length}`;
+      updatePalette();
+    }
+
+    document.getElementById('reportQuestionBtn').onclick = () => handleReportQuestion(currentIndex + 1);
+
+    async function handleReportQuestion(qNum) {
+      const reason = prompt(`ചോദ്യം ${qNum} ൽ എന്തെങ്കിലും തെറ്റുകൾ ഉണ്ടെങ്കിൽ ദയവായി താഴെ രേഖപ്പെടുത്തുക:`);
+      if (reason && reason.trim()) {
+        await fetch(`${FIREBASE_DB_URL}/reported_questions.json`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            exam: examTitle,
+            question: `ചോദ്യം ${qNum}`,
+            questionNumber: qNum,
+            reason: reason.trim(),
+            candidate: currentUser.name,
+            phone: currentUser.phone,
+            date: new Date().toISOString().split('T')[0],
+            timestamp: Date.now()
+          })
+        });
+        alert(`നന്ദി! ചോദ്യം ${qNum} ലെ സംശയം അഡ്മിൻ പാനലിലേക്ക് റിപ്പോർട്ട് ചെയ്തു.`);
+      }
+    }
+
+    function buildPalette() {
+      const pal = document.getElementById('paletteContainer');
+      pal.innerHTML = '';
+      for (let i = 0; i < questionsData.length; i++) {
+        const b = document.createElement('button');
+        b.id = `pal-${i}`;
+        b.innerText = i + 1;
+        b.className = 'w-7 h-7 rounded text-[11px] font-bold flex items-center justify-center border transition';
+        b.onclick = () => { currentIndex = i; renderQuestion(currentIndex); };
+        pal.appendChild(b);
+      }
+      updatePalette();
+    }
+
+    function updatePalette() {
+      for (let i = 0; i < questionsData.length; i++) {
+        const b = document.getElementById(`pal-${i}`);
+        if (!b) continue;
+        if (i === currentIndex) {
+          b.className = 'w-7 h-7 rounded text-[11px] font-black border border-cyan-400 bg-cyan-400 text-slate-950';
+        } else if (userAnswers[i] !== null) {
+          b.className = 'w-7 h-7 rounded text-[11px] font-semibold border border-emerald-500/50 bg-emerald-950/60 text-emerald-400';
+        } else {
+          b.className = 'w-7 h-7 rounded text-[11px] font-medium border border-slate-700 bg-slate-900 text-slate-400';
+        }
+      }
+    }
+
+    document.getElementById('nextBtn').onclick = () => {
+      if (currentIndex < questionsData.length - 1) { currentIndex++; renderQuestion(currentIndex); }
+      else { finishExam(); }
+    };
+    document.getElementById('prevBtn').onclick = () => { if (currentIndex > 0) { currentIndex--; renderQuestion(currentIndex); } };
+    document.getElementById('skipBtn').onclick = () => {
+      userAnswers[currentIndex] = null;
+      if (currentIndex < questionsData.length - 1) { currentIndex++; renderQuestion(currentIndex); }
+      else { finishExam(); }
+    };
+    document.getElementById('finishMidBtn').onclick = () => {
+      const ans = userAnswers.filter(a => a !== null).length;
+      if (confirm(`നിങ്ങൾ ${questionsData.length}-ൽ ${ans} ചോദ്യങ്ങൾക്ക് മാത്രമാണ് ഉത്തരം നൽകിയത്. ഇപ്പോൾ പരീക്ഷ അവസാനിപ്പിക്കണമെന്നുറപ്പാണോ?`)) {
+        finishExam();
+      }
+    };
+
+    async function finishExam() {
+      if (timerInterval) clearInterval(timerInterval);
+
+      let correct = 0, wrongCount = 0, skipped = 0;
+      wrongQuestionsList = [];
+
+      for (let i = 0; i < questionsData.length; i++) {
+        if (userAnswers[i] === null) skipped++;
+        else if (userAnswers[i] === questionsData[i].ans) correct++;
+        else { wrongCount++; wrongQuestionsList.push(i + 1); }
+      }
+
+      let netScore = Math.max(0, (correct * 1.0) - (wrongCount * 0.33333333));
+      const formattedScore = netScore.toFixed(2);
+      const scoreNum = parseFloat(formattedScore);
+
+      document.getElementById('finalScore').innerText = formattedScore;
+      document.getElementById('correctCount').innerText = correct;
+      document.getElementById('wrongCount').innerText = wrongCount;
+      document.getElementById('skipCount').innerText = skipped;
+      document.getElementById('resultCandidateInfo').innerText = `വിദ്യാർത്ഥി: ${currentUser.name} | മൊബൈൽ: ${currentUser.phone}`;
+      document.getElementById('pdfReportCandidateSubheader').innerText = `വിദ്യാർത്ഥി: ${currentUser.name} (${currentUser.phone}) | സ്കോർ: ${formattedScore} / ${questionsData.length} | ശരി: ${correct} | തെറ്റ്: ${wrongCount} | Skip: ${skipped}`;
+
+      const badge = document.getElementById('scoreMotivationBadge');
+      const percentage = (scoreNum / questionsData.length) * 100;
+      if (percentage >= 80) {
+        badge.className = "max-w-xl mx-auto p-4 rounded-2xl border border-emerald-500/60 bg-emerald-950/40 text-emerald-300";
+        badge.innerHTML = `🌟 <strong>അത്യുജ്ജ്വല പ്രകടനം!</strong> നിങ്ങൾ ഈ വിഷയത്തിൽ മികച്ച അറിവ് തെളിയിച്ചിരിക്കുന്നു!`;
+      } else if (percentage >= 50) {
+        badge.className = "max-w-xl mx-auto p-4 rounded-2xl border border-cyan-500/60 bg-cyan-950/40 text-cyan-300";
+        badge.innerHTML = `👍 <strong>മികച്ച പ്രകടനം!</strong> ചെറിയ ചില തെറ്റുകൾ തിരുത്തിയാൽ പൂർണ്ണ മാർക്കിലേക്ക് എത്താം.`;
+      } else if (scoreNum >= 8) {
+        badge.className = "max-w-xl mx-auto p-4 rounded-2xl border border-amber-500/60 bg-amber-950/40 text-amber-300";
+        badge.innerHTML = `📖 <strong>നല്ലൊരു ശ്രമം!</strong> പോയിന്റുകൾ കൂടുതൽ ആവർത്തിച്ചു പഠിക്കുക.`;
+      } else {
+        badge.className = "max-w-xl mx-auto p-4 rounded-2xl border border-rose-500/60 bg-rose-950/40 text-rose-300";
+        badge.innerHTML = `💪 <strong>തളരരുത്!</strong> നോട്ട്സുകൾ കൂടുതൽ ആഴത്തിൽ പഠിച്ച് വീണ്ടും പരിശീലിക്കുക.`;
+      }
+
+      const downloadBtn = document.getElementById('downloadOriginalNoteBtn');
+      const lockNotice = document.getElementById('pdfLockNotice');
+      if (scoreNum >= 8.0) {
+        downloadBtn.classList.remove('hidden');
+        lockNotice.classList.add('hidden');
+      } else {
+        downloadBtn.classList.add('hidden');
+        lockNotice.classList.remove('hidden');
+      }
+
+      renderSolutions();
+      setupClickableReviewCards();
+
+      document.getElementById('motivationScreen').style.setProperty('display', 'none', 'important');
+      document.getElementById('quizScreen').classList.add('hidden');
+      document.getElementById('quizScreen').classList.remove('flex');
+      document.getElementById('resultScreen').classList.remove('hidden');
+      document.getElementById('resultScreen').style.setProperty('display', 'block', 'important');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      await sendResultToFirebase({
+        name: currentUser.name,
+        phone: currentUser.phone,
+        score: scoreNum,
+        correct: correct,
+        wrong: wrongCount,
+        skipped: skipped
+      });
+    }
+
+    async function sendResultToFirebase(payload) {
+      const statusDiv = document.getElementById('sheetStatus');
+
+      let studentPhone = sanitizePhone(payload.phone || currentUser.phone);
+      if (!studentPhone || studentPhone.length < 10) {
+        try {
+          const stored = localStorage.getItem('sk_candidate_user');
+          if (stored) {
+            const u = JSON.parse(stored);
+            if (u.phone) studentPhone = sanitizePhone(u.phone);
+          }
+        } catch(e) {}
+      }
+      if (!studentPhone || studentPhone.length < 10) {
+        studentPhone = "9999999999";
+      }
+
+      let studentName = payload.name || currentUser.name || 'വിദ്യാർത്ഥി';
+      let resolvedTitle = examTitle && examTitle !== "മോഡൽ എക്സാം" ? examTitle : (document.getElementById('headerExamTitle').innerText || "model_exam");
+      
+      let cleanExamKey = cleanTitleForMatch(resolvedTitle) || quizKey || "model_exam";
+
+      const todayDate = new Date().toISOString().split('T')[0];
+
+      const record = {
+        title: String(resolvedTitle),
+        name: String(studentName),
+        phone: String(studentPhone),
+        Official_Name: String(studentName),
+        Phone: String(studentPhone),
+        score: Number(payload.score !== undefined ? payload.score : 0),
+        MARK: Number(payload.score !== undefined ? payload.score : 0),
+        correct: Number(payload.correct || 0),
+        wrong: Number(payload.wrong || 0),
+        skipped: Number(payload.skipped || 0),
+        date: String(todayDate),
+        timestamp: Date.now()
+      };
+
+      const jsonBody = JSON.stringify(record);
+
+      try {
+        if (statusDiv) {
+          statusDiv.innerText = "സ്കോർ ഫയർബേസിലേക്ക് രേഖപ്പെടുത്തുന്നു...";
+          statusDiv.className = "text-xs text-cyan-400 animate-pulse font-medium";
+        }
+
+        const fetchOptions = {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: jsonBody,
+          keepalive: true
+        };
+
+        const checkLiveRes = await fetch(`${FIREBASE_DB_URL}/live_ranks/${cleanExamKey}/${studentPhone}.json`).catch(() => null);
+        const liveData = checkLiveRes ? await checkLiveRes.json() : null;
+
+        const isFirstAttempt = (!liveData || liveData.score === undefined);
+
+        let saveTasks = [];
+
+        if (isFirstAttempt) {
+          saveTasks.push(
+            fetch(`${FIREBASE_DB_URL}/live_ranks/${cleanExamKey}/${studentPhone}.json`, fetchOptions),
+            fetch(`${FIREBASE_DB_URL}/ranks/${cleanExamKey}/${studentPhone}.json`, fetchOptions)
+          );
+        }
+
+        saveTasks.push(
+          fetch(`${FIREBASE_DB_URL}/users_history/${studentPhone}/${cleanExamKey}.json`, fetchOptions),
+          fetch(`${FIREBASE_DB_URL}/users_history/${studentPhone}/${quizKey}.json`, fetchOptions)
+        );
+
+        saveTasks.push(
+          fetch(`${FIREBASE_DB_URL}/users/${studentPhone}.json`, {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              Official_Name: studentName,
+              Phone: studentPhone
+            }),
+            keepalive: true
+          })
+        );
+
+        await Promise.all(saveTasks);
+
+        if (statusDiv) {
+          statusDiv.innerText = isFirstAttempt
+            ? "✓ ആദ്യ ശ്രമത്തിലെ മാർക്ക് റാങ്ക് ലിസ്റ്റിലും പ്രൊഫൈലിലും രേഖപ്പെടുത്തി!"
+            : "✓ Reattempt പൂർത്തിയായി (പ്രൊഫൈലിൽ അപ്ഡേറ്റ് ആയി, റാങ്ക് ലിസ്റ്റിൽ ആദ്യ ശ്രമം നിലനിർത്തി).";
+          statusDiv.className = "text-xs text-emerald-400 font-semibold mb-4";
+        }
+      } catch (e) {
+        console.error("Firebase sync error:", e);
+        if (statusDiv) {
+          statusDiv.innerText = "മാർക്ക് ലോക്കലായി രേഖപ്പെടുത്തി.";
+          statusDiv.className = "text-xs text-amber-400 font-medium mb-4";
+        }
+      }
+    }
+
+    function setupClickableReviewCards() {
+      document.getElementById('filterCorrectCard').onclick = () => renderFilteredQuestions('correct');
+      document.getElementById('filterWrongCard').onclick = () => renderFilteredQuestions('wrong');
+      document.getElementById('filterSkippedCard').onclick = () => renderFilteredQuestions('skipped');
+    }
+
+    function renderFilteredQuestions(type) {
+      const area = document.getElementById('filterReviewArea');
+      const title = document.getElementById('filterReviewTitle');
+      const list = document.getElementById('filterReviewList');
+      const letters = ['A', 'B', 'C', 'D'];
+
+      list.innerHTML = '';
+      area.classList.remove('hidden');
+
+      if (type === 'correct') {
+        title.innerHTML = `✅ നിങ്ങൾ ശരിയാക്കിയ ചോദ്യങ്ങൾ`;
+        title.className = "text-lg font-bold text-emerald-400";
+      } else if (type === 'wrong') {
+        title.innerHTML = `❌ നിങ്ങൾക്ക് തെറ്റിയ ചോദ്യങ്ങൾ`;
+        title.className = "text-lg font-bold text-rose-400";
+      } else {
+        title.innerHTML = `⏭️ നിങ്ങൾ ഒഴിവാക്കിയ ചോദ്യങ്ങൾ`;
+        title.className = "text-lg font-bold text-slate-300";
+      }
+
+      let count = 0;
+      questionsData.forEach((q, idx) => {
+        const uAns = userAnswers[idx];
+        const isCorrect = uAns === q.ans;
+        const isWrong = uAns !== null && !isCorrect;
+        const isSkipped = uAns === null;
+
+        if ((type === 'correct' && isCorrect) || (type === 'wrong' && isWrong) || (type === 'skipped' && isSkipped)) {
+          count++;
+          const card = document.createElement('div');
+          card.className = "p-4 rounded-xl border border-slate-700 bg-slate-900/90 space-y-2 text-xs sm:text-sm";
+          
+          let optsMarkup = '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-2">';
+          q.options.forEach((opt, oIdx) => {
+            let optClass = 'p-2 rounded-lg border flex items-center space-x-2 text-xs ';
+            if (oIdx === q.ans) {
+              optClass += 'border-emerald-500 bg-emerald-950/40 text-emerald-300 font-semibold';
+            } else if (oIdx === uAns && !isCorrect) {
+              optClass += 'border-rose-500 bg-rose-950/40 text-rose-300 line-through';
+            } else {
+              optClass += 'border-slate-800 text-slate-400';
+            }
+            optsMarkup += `<div class="${optClass}"><span>${letters[oIdx]})</span><span>${opt}</span></div>`;
+          });
+          optsMarkup += '</div>';
+
+          let statusBadge = isCorrect 
+            ? '<span class="text-emerald-400 font-bold">+1.00 Mark</span>' 
+            : isWrong 
+            ? '<span class="text-rose-400 font-bold">-0.33 Mark</span>' 
+            : '<span class="text-slate-400 font-bold">Skipped (0 Mark)</span>';
+
+          card.innerHTML = `
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-cyan-400">ചോദ്യം ${idx + 1}</span>
+              <div class="flex items-center space-x-2">
+                ${statusBadge}
+                <button onclick="handleReportQuestion(${idx + 1})" class="px-2 py-0.5 bg-rose-950 border border-rose-700 text-[10px] font-bold text-rose-300 rounded hover:bg-rose-900 transition">Report 🚩</button>
+              </div>
+            </div>
+            <p class="text-slate-200 font-medium">${q.q}</p>
+            ${optsMarkup}
+            <div class="bg-slate-800 p-2.5 rounded-lg border border-slate-700 mt-2 text-xs leading-relaxed">
+              <span class="font-bold text-cyan-400">വിശദീകരണം:</span>
+              <span class="text-slate-300 ml-1">${q.exp}</span>
+            </div>
+          `;
+          list.appendChild(card);
+        }
+      });
+
+      if (count === 0) list.innerHTML = `<p class="py-4 text-center text-slate-400 text-xs">ഈ വിഭാഗത്തിൽ ചോദ്യങ്ങൾ ഒന്നുമില്ല.</p>`;
+      area.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    document.getElementById('closeFilterReviewBtn').onclick = () => document.getElementById('filterReviewArea').classList.add('hidden');
+
+    function openFeedbackModal() { document.getElementById('feedbackModal').classList.remove('hidden'); }
+    
+    function recordFeedbackAndOpenDownload(feedbackVal) {
+      document.getElementById('feedbackModal').classList.add('hidden');
+      if (ORIGINAL_PDF_URL && ORIGINAL_PDF_URL.trim() !== '') {
+        window.open(ORIGINAL_PDF_URL, '_blank');
+      } else {
+        generateAutoOfficialNotesPDF();
+      }
+    }
+
+    // 🌟 പ്രസ്താവന ചോദ്യങ്ങൾ താഴേക്ക് താഴേക്ക് നീറ്റായി ക്രമീകരിക്കുന്നു
+    function formatQuestionStem(qText) {
+      if (!qText) return '';
+      let text = qText.trim();
+      text = text.replace(/\r\n/g, '\n');
+
+      // 1., 2., 3. പ്രസ്താവനകളെ കണ്ടെത്തി പുതിയ വരിയിലേക്ക് മാറ്റുന്നു
+      text = text.replace(/([?.:;।\n])\s*([0-9]+[\.\)]|\([0-9]+\)|[ivxIVX]+[\.\)])\s+/g, '$1\n$2 ');
+
+      const lines = text.split('\n').map(l => l.trim()).filter(Boolean);
+      if (lines.length <= 1) {
+        return `<span style="font-weight: 800; color: #000000;">${lines[0] || text}</span>`;
+      }
+
+      let html = `<div style="font-weight: 800; color: #000000; margin-bottom: 5px;">${lines[0]}</div>`;
+      for (let i = 1; i < lines.length; i++) {
+        const line = lines[i];
+        const isStatement = /^([0-9]+[\.\)]|\([0-9]+\)|[ivxIVX]+[\.\)])\s+/.test(line);
+        if (isStatement) {
+          html += `<div style="margin: 3.5px 0 3.5px 14px; line-height: 1.55; color: #000000; font-weight: 800;">${line}</div>`;
+        } else {
+          html += `<div style="margin-top: 5px; line-height: 1.5; color: #000000; font-weight: 800;">${line}</div>`;
+        }
+      }
+      return html;
+    }
+
+    // 🌟 മുഴുവൻ ബോൾഡും, റോയൽ ബ്ലൂ ഓപ്ഷനുകളും, റസ്റ്റ് ബ്രൗൺ വിശദീകരണവുമുള്ള PDF
+    function generateAutoOfficialNotesPDF() {
+      const container = document.getElementById('officialPdfContent');
+      const letters = ['A', 'B', 'C', 'D'];
+      const downloadBtnText = document.getElementById('downloadOriginalNoteBtnText');
+
+      if (downloadBtnText) downloadBtnText.innerText = 'PDF തയ്യാറാക്കുന്നു... ⏳';
+
+      let html = `
+        <div class="pdf-header-block">
+          <!-- ഹെഡർ: ലോഗോ + SK PSC EXAM PORTAL + Subhash Kumar -->
+          <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <img src="logo.png" onerror="this.onerror=null; this.src='${GITHUB_LOGO_URL}';" style="width: 44px; height: 44px; object-fit: contain; border-radius: 8px; border: 1.5px solid #059669; padding: 2px;" crossorigin="anonymous" alt="Logo">
+              <div>
+                <h1 style="font-size: 19px; font-weight: 900; margin: 0; color: #059669; line-height: 1.1; letter-spacing: 0.5px;">SK PSC</h1>
+                <h3 style="font-size: 11px; font-weight: 800; margin: 3px 0 0 0; color: #1e293b; letter-spacing: 0.5px;">SK PSC EXAM PORTAL</h3>
+              </div>
+            </div>
+            <div style="text-align: right;">
+              <h4 style="font-size: 13.5px; font-weight: 900; margin: 0; color: #000000;">Subhash Kumar</h4>
+              <p style="font-size: 10px; font-weight: 700; margin: 2px 0 0 0; color: #475569;">Special Study Notes & Explanations</p>
+              <span style="display: inline-block; background: #ecfdf5; color: #047857; font-size: 9px; font-weight: 800; padding: 2px 8px; border-radius: 4px; border: 1px solid #a7f3d0; margin-top: 3px;">OFFICIAL Q&A</span>
+            </div>
+          </div>
+
+          <!-- 🌟 ടോപ്പിക്ക് പേര് നടുവിൽ (Centered Exam Title) -->
+          <div style="text-align: center; margin-top: 12px; padding: 5px 12px; background: #f0fdf4; border: 1.5px solid #a7f3d0; border-radius: 8px;">
+            <h2 style="font-size: 14px; font-weight: 900; margin: 0; color: #047857; letter-spacing: 0.5px; text-transform: uppercase;">${examTitle}</h2>
+          </div>
+        </div>
+      `;
+
+      questionsData.forEach((q, idx) => {
+        let optA = q.options[0] || '';
+        let optB = q.options[1] || '';
+        let optC = q.options[2] || '';
+        let optD = q.options[3] || '';
+
+        html += `
+          <div class="pdf-q-block">
+            <!-- ചോദ്യം: കറുപ്പ് നിറത്തിൽ ബോൾഡ് -->
+            <div style="font-size: 12.5px; line-height: 1.6; color: #000000; margin-bottom: 7px;">
+              <span style="font-weight: 900; color: #047857;">ചോദ്യം ${idx + 1} :</span> ${formatQuestionStem(q.q)}
+            </div>
+
+            <!-- ഓപ്ഷനുകൾ: ബ്ലൂ കളറിൽ ബോൾഡ് -->
+            <table style="width: 100%; border-collapse: collapse; margin: 6px 0 7px 0; font-size: 11.5px; color: #1d4ed8; font-weight: 800;">
+              <tr>
+                <td style="width: 50%; padding: 2.5px 6px 2.5px 0; vertical-align: top;"><b>A)</b> ${optA}</td>
+                <td style="width: 50%; padding: 2.5px 0 2.5px 6px; vertical-align: top;"><b>B)</b> ${optB}</td>
+              </tr>
+              <tr>
+                <td style="width: 50%; padding: 2.5px 6px 2.5px 0; vertical-align: top;"><b>C)</b> ${optC}</td>
+                <td style="width: 50%; padding: 2.5px 0 2.5px 6px; vertical-align: top;"><b>D)</b> ${optD}</td>
+              </tr>
+            </table>
+
+            <!-- ശരിയുത്തരം: പച്ച നിറത്തിൽ ബോൾഡ് -->
+            <div style="font-size: 11.5px; font-weight: 900; color: #047857; margin-bottom: 4px;">
+              ശരിയായ ഉത്തരം: ${letters[q.ans] || 'A'}) ${q.options[q.ans] || ''}
+            </div>
+
+            <!-- വിശദീകരണം: റസ്റ്റ് / ബ്രൗൺ കളറിൽ ബോൾഡ് -->
+            <div style="font-size: 11px; line-height: 1.55; color: #c2410c; font-weight: 800; text-align: justify;">
+              <strong style="color: #9a3412;">വിശദീകരണം:</strong> ${q.exp}
+            </div>
+          </div>
+        `;
+      });
+
+      container.innerHTML = html;
+
+      const opt = {
+        margin: [10, 10, 16, 10], // top, left, bottom, right in mm
+        filename: `${examTitle}_Official_Notes.pdf`,
+        image: { type: 'jpeg', quality: 0.98 },
+        enableLinks: true,
+        html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff', scrollY: 0 },
+        pagebreak: { mode: ['css', 'legacy'], avoid: '.pdf-q-block' },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+      };
+
+      html2pdf().set(opt).from(container).toPdf().get('pdf').then(function(pdf) {
+        const totalPages = pdf.internal.getNumberOfPages();
+        const portalUrl = "https://subhash-kumar00.github.io/PSC-EXAMS/";
+
+        for (let i = 1; i <= totalPages; i++) {
+          pdf.setPage(i);
+          pdf.setFontSize(8);
+
+          // ഓരോ പേജിന്റെയും അടിയിൽ നേർത്ത വര
+          pdf.setDrawColor(203, 213, 225);
+          pdf.setLineWidth(0.3);
+          pdf.line(10, 287, 200, 287);
+
+          // ക്ലിക്ക് ചെയ്യാവുന്ന പോർട്ടൽ ലിങ്ക് (ഇടതുവശത്ത് - Emerald Green)
+          pdf.setTextColor(5, 150, 105);
+          pdf.textWithLink(portalUrl, 10, 292, { url: portalUrl });
+
+          // പേജ് നമ്പർ വിവരങ്ങൾ (വലതുവശത്ത്)
+          pdf.setTextColor(100, 116, 139);
+          pdf.text(`A4 Document • Page ${i} of ${totalPages}`, 200, 292, { align: 'right' });
+        }
+      }).save().then(() => {
+        if (downloadBtnText) downloadBtnText.innerText = 'ഔദ്യോഗിക നോട്ടുകൾ PDF ഡൗൺലോഡ് ചെയ്യുക 📥';
+      }).catch(err => {
+        console.error("PDF generation error:", err);
+        if (downloadBtnText) downloadBtnText.innerText = 'ഔദ്യോഗിക നോട്ടുകൾ PDF ഡൗൺലോഡ് ചെയ്യുക 📥';
+      });
+    }
+
+    function renderSolutions() {
+      const cont = document.getElementById('solutionsContainer');
+      cont.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+
+      questionsData.forEach((q, idx) => {
+        const uAns = userAnswers[idx];
+        const isCorrect = uAns === q.ans;
+        const isSkipped = uAns === null;
+
+        let badge = isSkipped 
+          ? '<span class="px-2 py-0.5 rounded text-xs bg-slate-700 text-slate-300">Skipped</span>' 
+          : isCorrect 
+          ? '<span class="px-2 py-0.5 rounded text-xs bg-emerald-950 text-emerald-400 border border-emerald-800 font-bold">+1.00 Mark</span>' 
+          : '<span class="px-2 py-0.5 rounded text-xs bg-rose-950 text-rose-400 border border-rose-800 font-bold">-0.33 Mark</span>';
+
+        let optsHtml = '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-2">';
+        q.options.forEach((opt, oIdx) => {
+          let c = 'p-2.5 rounded-lg text-xs flex items-center space-x-2 border ';
+          if (oIdx === q.ans) c += 'border-emerald-500 bg-emerald-950/40 text-emerald-300 font-semibold';
+          else if (oIdx === uAns && !isCorrect) c += 'border-rose-500 bg-rose-950/40 text-rose-300 line-through';
+          else c += 'border-slate-800 text-slate-400';
+
+          optsHtml += `
+            <div class="${c}">
+              <span class="font-bold">${letters[oIdx]})</span>
+              <span>${opt}</span>
+              ${oIdx === q.ans ? '<span class="ml-auto text-emerald-400 font-bold">✓ ശരി</span>' : ''}
+              ${oIdx === uAns && !isCorrect ? '<span class="ml-auto text-rose-400 font-bold">✗ തിരഞ്ഞെടുത്തത്</span>' : ''}
+            </div>
+          `;
+        });
+        optsHtml += '</div>';
+
+        const item = document.createElement('div');
+        item.className = 'p-4 rounded-xl border border-slate-700 bg-slate-900/70 space-y-2';
+        item.innerHTML = `
+          <div class="flex justify-between items-start gap-2">
+            <span class="font-bold text-cyan-400 text-sm">ചോദ്യം ${idx + 1}</span>
+            <div class="flex items-center space-x-2">
+              <div>${badge}</div>
+              <button onclick="handleReportQuestion(${idx + 1})" class="px-2 py-0.5 bg-rose-950 border border-rose-700 text-[10px] font-bold text-rose-300 rounded hover:bg-rose-900 transition cursor-pointer">Report 🚩</button>
+            </div>
+          </div>
+          <p class="text-sm font-medium text-slate-200 whitespace-pre-line">${q.q}</p>
+          ${optsHtml}
+          <div class="bg-slate-800 p-2.5 rounded-lg border border-slate-700 mt-2 text-xs leading-relaxed">
+            <span class="font-bold text-cyan-400">വിശദീകരണം:</span>
+            <span class="text-slate-300 ml-1">${q.exp}</span>
+          </div>
+        `;
+        cont.appendChild(item);
+      });
+    }
+
+    function renderReviewOnlySolutions() {
+      const cont = document.getElementById('solutionsContainer');
+      cont.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+
+      questionsData.forEach((q, idx) => {
+        let optsHtml = '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-2">';
+        q.options.forEach((opt, oIdx) => {
+          let isAns = (oIdx === q.ans);
+          let c = isAns 
+            ? 'border-emerald-500 bg-emerald-950/40 text-emerald-300 font-semibold border ' 
+            : 'border-slate-800 text-slate-400 border ';
+
+          optsHtml += `
+            <div class="${c} p-2.5 rounded-lg text-xs flex items-center space-x-2">
+              <span class="font-bold">${letters[oIdx]})</span>
+              <span>${opt}</span>
+              ${isAns ? '<span class="ml-auto text-emerald-400 font-bold">✓ ശരിയുത്തരം</span>' : ''}
+            </div>
+          `;
+        });
+        optsHtml += '</div>';
+
+        const item = document.createElement('div');
+        item.className = 'p-4 rounded-xl border border-slate-700 bg-slate-900/70 space-y-2';
+        item.innerHTML = `
+          <div class="flex justify-between items-start gap-2">
+            <span class="font-bold text-cyan-400 text-sm">ചോദ്യം ${idx + 1}</span>
+            <span class="px-2.5 py-0.5 rounded text-[11px] bg-emerald-950 text-emerald-300 border border-emerald-800 font-bold">Official Key</span>
+          </div>
+          <p class="text-sm font-medium text-slate-200 whitespace-pre-line">${q.q}</p>
+          ${optsHtml}
+          <div class="bg-slate-800 p-2.5 rounded-lg border border-slate-700 mt-2 text-xs leading-relaxed">
+            <span class="font-bold text-cyan-400">വിശദീകരണം:</span>
+            <span class="text-slate-300 ml-1">${q.exp}</span>
+          </div>
+        `;
+        cont.appendChild(item);
+      });
+    }
+
+    document.getElementById('downloadPdfBtn').onclick = () => {
+      const element = document.getElementById('pdfExportWrapper');
+      const opt = {
+        margin: [10, 10, 10, 10],
+        filename: `${currentUser.name}_${examTitle}_Scorecard.pdf`,
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2, useCORS: true, backgroundColor: '#1e293b' },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+      };
+
+      const btn = document.getElementById('downloadPdfBtn');
+      btn.innerText = 'PDF തയ്യാറാക്കുന്നു...';
+      btn.disabled = true;
+
+      html2pdf().set(opt).from(element).save().then(() => {
+        btn.innerText = 'PDF ഡൗൺലോഡ് ആയി!';
+        setTimeout(() => { btn.innerText = 'സ്കോർകാർഡ് PDF'; btn.disabled = false; }, 3000);
+      });
+    };
+
+    async function fetchLiveLeaderboard() {
+      const modal = document.getElementById('leaderboardModal');
+      const loader = document.getElementById('leaderboardLoading');
+      const wrapper = document.getElementById('leaderboardTableWrapper');
+      const tbody = document.getElementById('leaderboardBody');
+
+      modal.classList.remove('hidden');
+      loader.classList.remove('hidden');
+      wrapper.classList.add('hidden');
+      tbody.innerHTML = '';
+
+      let resolvedTitle = examTitle && examTitle !== "മോഡൽ എക്സാം" ? examTitle : (document.getElementById('headerExamTitle').innerText || quizKey);
+      const cleanKey = cleanTitleForMatch(resolvedTitle) || quizKey;
+
+      try {
+        let res = await fetch(`${FIREBASE_DB_URL}/live_ranks/${cleanKey}.json?_t=${Date.now()}`);
+        let data = await res.json();
+
+        if (!data) {
+          res = await fetch(`${FIREBASE_DB_URL}/ranks/${cleanKey}.json?_t=${Date.now()}`);
+          data = await res.json();
+        }
+
+        loader.classList.add('hidden');
+        wrapper.classList.remove('hidden');
+
+        if (!data) {
+          tbody.innerHTML = '<tr><td colspan="4" class="py-6 text-center text-slate-500">ഇതുവരെ ആരും പരീക്ഷ പൂർത്തിയാക്കിയിട്ടില്ല.</td></tr>';
+          return;
+        }
+
+        let ranks = Object.values(data);
+        ranks.sort((a, b) => {
+          let scoreA = Number(a.score !== undefined ? a.score : (a.MARK || 0));
+          let scoreB = Number(b.score !== undefined ? b.score : (b.MARK || 0));
+          return scoreB - scoreA;
+        });
+
+        ranks.forEach((entry, idx) => {
+          let phoneStr = sanitizePhone(entry.phone || entry.Phone);
+          const masked = (phoneStr && phoneStr.length >= 10) ? phoneStr.substring(0, 3) + '••••' + phoneStr.substring(7) : '---';
+          let markVal = Number(entry.score !== undefined ? entry.score : (entry.MARK || 0));
+
+          const row = document.createElement('tr');
+          row.className = 'hover:bg-slate-700/30 text-slate-300';
+          row.innerHTML = `
+            <td class="py-2.5 px-3 font-mono font-bold">${idx + 1}</td>
+            <td class="py-2.5 px-3 font-medium">${entry.name || entry.Official_Name || 'വിദ്യാർത്ഥി'}</td>
+            <td class="py-2.5 px-3 font-mono text-xs text-slate-400">${masked}</td>
+            <td class="py-2.5 px-3 text-right font-mono font-bold text-cyan-400">${markVal.toFixed(2)}</td>
+          `;
+          tbody.appendChild(row);
+        });
+      } catch (e) {
+        loader.innerText = "റാങ്ക് ലിസ്റ്റ് ലോഡ് ചെയ്യാൻ കഴിഞ്ഞില്ല.";
+      }
+    }
+
+    function closeLeaderboard() { document.getElementById('leaderboardModal').classList.add('hidden'); }
+
+    function returnToHomeWithData() {
+      const score = document.getElementById('finalScore').innerText;
+      const correct = document.getElementById('correctCount').innerText;
+      const wrong = document.getElementById('wrongCount').innerText;
+      const skipped = document.getElementById('skipCount').innerText;
+      window.location.href = `https://subhash-kumar00.github.io/PSC-EXAMS/?completed=true&key=${encodeURIComponent(quizKey)}&title=${encodeURIComponent(examTitle)}&score=${score}&correct=${correct}&wrong=${wrong}&skipped=${skipped}`;
+    }
+  </script>
+</body>
+</html>
